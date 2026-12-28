@@ -1,6 +1,6 @@
 import './globals.css'
 
-export const metadata = { title: 'تعارف کردم، دعوت کردم 👀' }
+export const metadata = { title: 'تعارف کردم، دعوت که نکردم 👀' }
 
 export default function RootLayout({ children }) {
   return (

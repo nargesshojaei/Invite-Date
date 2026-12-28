@@ -61,7 +61,7 @@ export default function Create() {
 
       {step === 0 && (
         <>
-          <p className="mx-auto -rotate-3 rounded-lg border-2 border-ink bg-candy px-4 py-1 font-bold">تعارف کردم، دعوت کردم</p>
+          <p className="mx-auto -rotate-3 rounded-lg border-2 border-ink bg-candy px-4 py-1 font-bold">تعارف کردم، دعوت  که نکردم</p>
           <Title text="دوست، رفیق، کراش یا هرکی که دلت می‌خواد.">یکی رو برای یه قرار دعوت کن 👀</Title>
           <Button onClick={next}>دعوتش کن ←</Button>
           <p className="text-center text-sm font-bold">نگران نباش، ردت نمی‌کنه :)</p>
