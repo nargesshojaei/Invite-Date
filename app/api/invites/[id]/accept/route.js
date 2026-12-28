@@ -1,8 +1,9 @@
-import { invites, fail, sendSms, PLACE, TIMES } from '@/lib/server'
+import { getInvite, fail, sendSms, PLACE, TIMES } from '@/lib/server'
 
 // قبول دعوت و خبر دادن به دعوت‌کننده
 export async function POST(request, { params }) {
-  const invite = invites.get((await params).id)
+  const { id } = await params
+const invite = await getInvite(id)
   if (!invite) return fail('این دعوت پیدا نشد.', 404)
   if (invite.accepted) return Response.json({ ok: true })
 
@@ -12,7 +13,7 @@ export async function POST(request, { params }) {
 
   try {
     await sendSms(invite.host.phone, `مژده! ${invite.guest} قبول کرد 🎉 ${day} ساعت ${body.time}، ${PLACE}`)
-    invite.accepted = true
+   await saveInvite(id, invite)
     return Response.json({ ok: true })
   } catch {
     return fail('خبر دادن ناموفق بود. دوباره بزن.', 502)

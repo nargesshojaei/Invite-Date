@@ -1,4 +1,4 @@
-import { invites, isPhone, clean, fail, limited, sendSms } from '@/lib/server'
+import { saveInvite, isPhone, clean, fail, limited, sendSms } from '@/lib/server'
 
 // ساخت دعوت و ارسال پیامک
 export async function POST(request) {
@@ -13,8 +13,12 @@ export async function POST(request) {
   for (const g of guests) {
     const id = crypto.randomUUID()
     const invite = { type, host: { name: clean(host.name), phone: host.phone }, guest: clean(g.name) }
-    invites.set(id, invite)
-    const url = `${process.env.SITE_URL}/invite/${id}`
+    await saveInvite(id, invite)
+
+    const site = process.env.SITE_URL || new URL(request.url).origin
+    const url = `${site}/invite/${id}`
+
+
     const sent = await sendSms(g.phone, `${invite.guest} جان، ${invite.host.name} دعوتت کرده 👀\n${url}`).then(() => true, () => false)
     links.push({ name: invite.guest, url, sent })
   }
