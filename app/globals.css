@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f9f4de;
+  --color-ink: #231f20;
+  --color-fire: #f15a22;
+  --color-lime: #d7ef52;
+  --color-candy: #ff9db8;
+  --font-sans: "Vazirmatn", sans-serif;
+  --font-title: "Lalezar", sans-serif;
+}
+
+body { @apply bg-cream text-ink font-sans; }
